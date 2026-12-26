@@ -1,0 +1,13 @@
+[Unit]
+Description=Weather Station
+After=network.target
+
+[Service]
+User=mak
+WorkingDirectory=/home/mak/rasp
+ExecStart=/home/mak/venv/bin/python /home/mak/rasp/app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

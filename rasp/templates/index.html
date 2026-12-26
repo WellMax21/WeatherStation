@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="5">
+<title>Weather station</title>
+<style>
+body { background: #fff; color: #000; font-family: monospace; text-align: center; margin: 20px; }
+a { color: #000; }
+</style>
+</head>
+<body>
+{% for line in current %}
+<div>{{ line }}</div>
+{% endfor %}
+<br>
+{% for line in lines %}
+<div>{{ line }}</div>
+{% endfor %}
+<br>
+<a href="/download/all">Download all</a> |
+<a href="/download/last">Download current</a> |
+<form method="post" action="/delete" style="display:inline" onsubmit="return confirm('Delete all logs?')">
+<button type="submit">Delete all</button>
+</form>
+</body>
+</html>
